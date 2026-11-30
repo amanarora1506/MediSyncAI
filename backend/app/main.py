@@ -5,7 +5,8 @@ import re
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database.database import Base, engine
+from app.database.database import Base, engine, SessionLocal
+from app.database.seed import seed_specialties
 
 from app.models.user import User
 from app.models.prescription import Prescription
@@ -34,6 +35,8 @@ from app.routes.notifications import router as notifications_router
 # ============================================================
 
 Base.metadata.create_all(bind=engine)
+with SessionLocal() as db:
+    seed_specialties(db)
 
 
 # ============================================================

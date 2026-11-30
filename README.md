@@ -222,7 +222,8 @@ http://localhost:5173
 
 The repository includes a Render Blueprint in `render.yaml` for the frontend and
 FastAPI backend. It configures the frontend to call the deployed API and
-restricts API CORS to the deployed frontend.
+restricts API CORS to the deployed frontend. The backend seeds the default
+doctor-specialty catalog automatically when it starts.
 
 1. Push the `MediSyncAI` project directory to a Git provider connected to Render.
 2. In Render, create a new Blueprint deployment and select this repository and
