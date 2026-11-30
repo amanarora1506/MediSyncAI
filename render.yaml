@@ -21,7 +21,7 @@ services:
       - key: VECTOR_STORE_DIR
         value: /tmp/medisync/vector_store
       - key: CORS_ORIGINS
-        value: https://medisync-frontend.onrender.com
+        value: https://medisync-frontend-9jqn.onrender.com
 
   - type: web
     name: medisync-frontend

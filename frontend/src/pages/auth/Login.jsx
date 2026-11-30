@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import './Login.css'
+import './login.css'
 import {
   Activity, Mail, Lock, Eye, EyeOff,
   ArrowRight, ShieldCheck, ArrowLeft

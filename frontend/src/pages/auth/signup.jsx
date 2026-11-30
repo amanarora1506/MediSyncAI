@@ -6,7 +6,7 @@ import {
   ArrowLeft, Activity, Stethoscope, ShieldCheck, ChevronDown
 } from 'lucide-react'
 import api from '../../services/api'
-import './Signup.css'
+import './signup.css'
 
 export default function Signup({ role = 'patient', onBack, onRegistered }) {
   const [form, setForm] = useState({
