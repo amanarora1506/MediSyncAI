@@ -1,0 +1,131 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--medical-ink);
+  background: var(--medical-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --medical-canvas: #f2f8f8;
+  --medical-surface: #ffffff;
+  --medical-surface-soft: #edf6f5;
+  --medical-ink: #17364a;
+  --medical-muted: #6b8190;
+  --medical-primary: #0f7883;
+  --medical-primary-strong: #0a626c;
+  --medical-accent: #38a995;
+  --medical-success: #16866a;
+  --medical-success-soft: #e7f5ef;
+  --medical-danger: #b93845;
+  --medical-danger-soft: #fff1f1;
+  --medical-warning: #8a641d;
+  --medical-warning-soft: #fff8e9;
+  --medical-border: #d8e7e8;
+  --medical-shadow-color: rgba(23, 54, 74, 0.12);
+  --medical-shadow: 0 12px 36px rgba(23, 54, 74, 0.1);
+  --medical-shadow-primary: 0 8px 22px rgba(15, 120, 131, 0.16);
+  --medical-on-primary: #ffffff;
+
+  --primary: var(--medical-primary);
+  --primary-dark: var(--medical-primary-strong);
+  --mint: var(--medical-accent);
+  --aqua: #69bdb1;
+  --lavender: #8eaeb4;
+  --text-primary: var(--medical-ink);
+  --text-secondary: var(--medical-muted);
+  --surface: var(--medical-surface);
+  --background: var(--medical-canvas);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(56, 169, 149, 0.1), transparent 35%),
+    radial-gradient(ellipse at 90% 10%, rgba(15, 120, 131, 0.08), transparent 35%),
+    var(--medical-canvas);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--medical-surface-soft);
+  color: var(--medical-ink);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.font-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--medical-border);
+  box-shadow: var(--medical-shadow);
+}
+
+.soft-shadow {
+  box-shadow: var(--medical-shadow);
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, var(--medical-primary), var(--medical-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-primary {
+  background: linear-gradient(110deg, var(--medical-primary), var(--medical-primary-strong));
+}
+
+.gradient-medical {
+  background: linear-gradient(135deg, var(--medical-primary), var(--medical-accent));
+}
+
+button,
+a,
+input {
+  transition: all 0.2s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(15, 120, 131, 0.3);
+  outline-offset: 3px;
+}

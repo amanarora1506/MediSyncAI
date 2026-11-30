@@ -1,0 +1,289 @@
+
+.signup-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(113, 190, 255, 0.18), transparent 35%),
+    radial-gradient(circle at 90% 85%, rgba(104, 224, 194, 0.16), transparent 35%),
+    var(--medical-surface);
+  color: var(--medical-ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.signup-header {
+  width: 100%;
+  min-height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(190, 210, 228, 0.45);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+}
+
+.signup-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--medical-muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.signup-back:hover {
+  color: var(--medical-primary);
+}
+
+.signup-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--medical-ink);
+}
+
+.signup-brand > span:first-child {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(135deg, var(--medical-primary), var(--medical-success));
+}
+
+.signup-brand-ai {
+  color: var(--medical-primary);
+  margin-left: -8px;
+}
+
+.signup-secure {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--medical-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.signup-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 20px;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 465px;
+  padding: 38px 42px;
+  border: 1px solid rgba(210, 225, 239, 0.8);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 20px 65px rgba(38, 81, 122, 0.09);
+  backdrop-filter: blur(16px);
+}
+
+.signup-symbol {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: var(--medical-primary);
+  background: var(--medical-surface);
+  margin-bottom: 23px;
+}
+
+.signup-eyebrow {
+  color: var(--medical-success);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.signup-card h1 {
+  margin: 0;
+  color: var(--medical-ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.signup-subtitle {
+  margin: 9px 0 19px;
+  color: var(--medical-muted);
+  font-size: 13px;
+}
+
+.signup-role {
+  display: inline-flex;
+  padding: 8px 13px;
+  margin-bottom: 24px;
+  border-radius: 9px;
+  background: var(--medical-surface);
+  color: var(--medical-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.signup-label {
+  display: block;
+  margin-bottom: 17px;
+  color: var(--medical-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.signup-input {
+  height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--medical-border);
+  border-radius: 11px;
+  background: var(--medical-surface);
+  color: var(--medical-muted);
+  transition: all 0.2s ease;
+}
+
+.signup-input:focus-within {
+  border-color: var(--medical-border);
+  background: var(--medical-surface);
+  box-shadow: 0 0 0 3px rgba(67, 151, 221, 0.1);
+}
+
+.signup-input input,
+.signup-input select {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--medical-ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.signup-input input::placeholder {
+  color: var(--medical-muted);
+}
+
+.signup-input select {
+  cursor: pointer;
+}
+
+.signup-eye {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--medical-muted);
+  cursor: pointer;
+}
+
+.signup-hint {
+  display: block;
+  margin-top: 7px;
+  color: var(--medical-muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.signup-error {
+  margin: 5px 0 14px;
+  padding: 11px 13px;
+  border: 1px solid var(--medical-border);
+  border-radius: 9px;
+  background: var(--medical-danger-soft);
+  color: var(--medical-danger);
+  font-size: 12px;
+}
+
+.signup-submit {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(110deg, var(--medical-primary), var(--medical-success));
+  box-shadow: 0 8px 20px rgba(47, 142, 194, 0.2);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.signup-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 24px rgba(47, 142, 194, 0.28);
+}
+
+.signup-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.signup-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 23px;
+  color: var(--medical-muted);
+  font-size: 11px;
+}
+
+.signup-bottom {
+  padding: 20px;
+  text-align: center;
+  color: var(--medical-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 540px) {
+  .signup-header {
+    min-height: 70px;
+    padding: 0 18px;
+  }
+
+  .signup-brand {
+    font-size: 19px;
+  }
+
+  .signup-secure {
+    display: none;
+  }
+
+  .signup-card {
+    padding: 30px 23px;
+    border-radius: 19px;
+  }
+
+  .signup-card h1 {
+    font-size: 24px;
+  }
+
+  .signup-content {
+    padding: 30px 15px;
+  }
+}

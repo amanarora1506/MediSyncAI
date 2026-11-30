@@ -1,0 +1,277 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 6%;
+  background:
+    radial-gradient(circle at 10% 15%, var(--medical-surface), transparent 35%),
+    radial-gradient(circle at 90% 85%, var(--medical-success-soft), transparent 35%),
+    var(--medical-surface);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--medical-ink);
+}
+
+.login-header {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--medical-border);
+}
+
+.login-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--medical-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.login-brand > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  border-radius: 13px;
+  color: white;
+  background: linear-gradient(135deg,var(--medical-primary),var(--medical-success));
+}
+
+.login-brand-ai { color: var(--medical-primary); }
+
+.login-secure {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--medical-muted);
+  font-size: 12px;
+}
+
+.login-secure svg { color: var(--medical-success); }
+
+.login-content {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 45px 15px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 455px;
+  padding: 39px;
+  border: 1px solid white;
+  border-radius: 23px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 20px 60px rgba(57,100,150,.11);
+  backdrop-filter: blur(18px);
+}
+
+.login-symbol {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: white;
+  background: linear-gradient(135deg,var(--medical-primary),var(--medical-success));
+  box-shadow: 0 8px 20px var(--medical-shadow-color);
+}
+
+.login-eyebrow {
+  margin-top: 25px;
+  color: var(--medical-success);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.login-card h1 {
+  margin: 10px 0;
+  font-family: 'Plus Jakarta Sans',sans-serif;
+  font-size: 27px;
+  letter-spacing: -.9px;
+}
+
+.login-subtitle {
+  margin: 0;
+  color: var(--medical-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.login-role {
+  display: inline-block;
+  margin: 20px 0 25px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: var(--medical-surface);
+  color: var(--medical-primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.login-label {
+  display: block;
+  margin-bottom: 19px;
+  color: var(--medical-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.login-input {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 9px;
+  padding: 0 13px;
+  border: 1px solid var(--medical-border);
+  border-radius: 10px;
+  background: var(--medical-surface);
+  color: var(--medical-muted);
+  transition: .2s ease;
+}
+
+.login-input:focus-within {
+  border-color: var(--medical-border);
+  box-shadow: 0 0 0 3px var(--medical-shadow-color);
+  background: white;
+}
+
+.login-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--medical-ink);
+  font-size: 12px;
+}
+
+.login-input input::placeholder { color: var(--medical-muted); }
+
+.login-eye {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--medical-muted);
+  cursor: pointer;
+}
+
+.login-error {
+  margin: 5px 0 15px;
+  padding: 11px;
+  border-radius: 9px;
+  background: var(--medical-danger-soft);
+  color: var(--medical-danger);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.login-submit {
+  width: 100%;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(110deg,var(--medical-primary),var(--medical-primary));
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 7px 19px var(--medical-shadow-color);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.login-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 23px var(--medical-shadow-color);
+}
+
+.login-submit:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 27px 0 14px;
+  color: var(--medical-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--medical-surface);
+}
+
+.login-signup {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--medical-border);
+  border-radius: 10px;
+  background: white;
+  color: var(--medical-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-signup:hover { background: var(--medical-surface); }
+
+.login-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 25px;
+  color: var(--medical-muted);
+  font-size: 10px;
+}
+
+.login-footer svg { color: var(--medical-success); }
+
+.login-bottom {
+  padding: 20px;
+  text-align: center;
+  color: var(--medical-muted);
+  font-size: 10px;
+  border-top: 1px solid var(--medical-border);
+}
+
+@media (max-width: 520px) {
+  .login-page { padding: 0 17px; }
+  .login-header { height: 72px; }
+  .login-secure { font-size: 0; }
+  .login-card { padding: 27px 21px; }
+  .login-card h1 { font-size: 23px; }
+}

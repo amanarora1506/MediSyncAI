@@ -1,0 +1,342 @@
+
+.welcome-page {
+  min-height: 100vh;
+  padding: 0 6%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  color: var(--medical-ink);
+  background:
+    radial-gradient(circle at 12% 15%, var(--medical-surface) 0, transparent 34%),
+    radial-gradient(circle at 88% 80%, var(--medical-success-soft) 0, transparent 35%),
+    linear-gradient(135deg, var(--medical-surface), var(--medical-surface) 55%, var(--medical-surface));
+  font-family: 'DM Sans', sans-serif;
+}
+
+.welcome-header {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(150, 177, 207, 0.2);
+}
+
+.welcome-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--medical-ink);
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.welcome-logo-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: white;
+  background: linear-gradient(135deg, var(--medical-primary), var(--medical-success));
+  box-shadow: 0 7px 18px rgba(57, 133, 245, 0.2);
+}
+
+.logo-ai {
+  color: var(--medical-primary);
+}
+
+.welcome-security {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--medical-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.welcome-security svg {
+  color: var(--medical-success);
+}
+
+.welcome-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 65px 0;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 90px;
+}
+
+.welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--medical-border);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--medical-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.welcome-copy h1 {
+  margin: 25px 0 18px;
+  color: var(--medical-ink);
+  font-size: clamp(38px, 5vw, 59px);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -2.5px;
+}
+
+.welcome-copy h1 span {
+  color: var(--medical-primary);
+}
+
+.welcome-copy > p {
+  max-width: 470px;
+  color: var(--medical-muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.welcome-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 42px;
+}
+
+.welcome-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.welcome-benefits > div > span {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--medical-primary);
+  background: var(--medical-surface);
+}
+
+.welcome-benefits strong,
+.welcome-benefits small {
+  display: block;
+}
+
+.welcome-benefits strong {
+  color: var(--medical-ink);
+  font-size: 14px;
+}
+
+.welcome-benefits small {
+  margin-top: 4px;
+  color: var(--medical-muted);
+  font-size: 12px;
+}
+
+.welcome-selection {
+  padding: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 22px 65px rgba(66, 105, 151, 0.1);
+  backdrop-filter: blur(18px);
+}
+
+.selection-heading > span {
+  color: var(--medical-success);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.selection-heading h2 {
+  margin: 12px 0 8px;
+  color: var(--medical-ink);
+  font-size: 25px;
+  letter-spacing: -0.8px;
+}
+
+.selection-heading p {
+  margin: 0 0 28px;
+  color: var(--medical-muted);
+  font-size: 13px;
+}
+
+.welcome-role-card {
+  width: 100%;
+  min-height: 88px;
+  padding: 16px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  border: 1px solid var(--medical-border);
+  border-radius: 16px;
+  background: var(--medical-surface);
+  color: var(--medical-ink);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.welcome-role-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--medical-border);
+  box-shadow: 0 12px 28px rgba(57, 133, 232, 0.1);
+}
+
+.role-icon {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.patient-icon {
+  color: var(--medical-primary);
+  background: var(--medical-surface);
+}
+
+.doctor-icon {
+  color: var(--medical-success);
+  background: var(--medical-success-soft);
+}
+
+.role-content {
+  flex: 1;
+}
+
+.role-content strong,
+.role-content small {
+  display: block;
+}
+
+.role-content strong {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.role-content small {
+  margin-top: 5px;
+  color: var(--medical-muted);
+  font-size: 11px;
+}
+
+.role-arrow {
+  color: var(--medical-muted);
+  transition: transform 0.2s;
+}
+
+.welcome-role-card:hover .role-arrow {
+  transform: translateX(4px);
+  color: var(--medical-primary);
+}
+
+.welcome-note {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--medical-muted);
+  font-size: 11px;
+}
+
+.welcome-note svg {
+  color: var(--medical-success);
+}
+
+.welcome-footer {
+  padding: 22px 0;
+  text-align: center;
+  color: var(--medical-muted);
+  font-size: 11px;
+  border-top: 1px solid rgba(150, 177, 207, 0.2);
+}
+
+.welcome-footer span {
+  margin: 0 8px;
+  color: var(--medical-success);
+}
+
+@media (max-width: 850px) {
+  .welcome-content {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    max-width: 550px;
+    padding: 50px 0;
+  }
+
+  .welcome-copy {
+    text-align: center;
+  }
+
+  .welcome-copy > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .welcome-benefits {
+    align-items: flex-start;
+    max-width: 350px;
+    margin: 30px auto 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .welcome-page {
+    padding: 0 20px;
+  }
+
+  .welcome-header {
+    height: 72px;
+  }
+
+  .welcome-security {
+    font-size: 0;
+  }
+
+  .welcome-content {
+    padding: 38px 0;
+    gap: 35px;
+  }
+
+  .welcome-copy h1 {
+    font-size: 39px;
+    letter-spacing: -1.8px;
+  }
+
+  .welcome-copy > p {
+    font-size: 14px;
+  }
+
+  .welcome-selection {
+    padding: 25px 19px;
+    border-radius: 20px;
+  }
+
+  .selection-heading h2 {
+    font-size: 22px;
+  }
+
+  .role-content small {
+    font-size: 10px;
+  }
+}
