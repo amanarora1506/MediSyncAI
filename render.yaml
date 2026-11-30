@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: medisync-api
+    runtime: python
+    rootDir: backend
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: medisync-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:////var/data/medisync.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: VECTOR_STORE_DIR
+        value: /var/data/vector_store
+      - key: CORS_ORIGINS
+        value: https://medisync-frontend.onrender.com
+
+  - type: web
+    name: medisync-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: medisync-api
+          property: host

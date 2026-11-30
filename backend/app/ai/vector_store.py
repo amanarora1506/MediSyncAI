@@ -5,7 +5,7 @@ import faiss
 import numpy as np
 
 
-VECTOR_STORE_DIR = "vector_store"
+VECTOR_STORE_DIR = os.getenv("VECTOR_STORE_DIR", "vector_store")
 INDEX_PATH = os.path.join(VECTOR_STORE_DIR, "medical_records.index")
 METADATA_PATH = os.path.join(VECTOR_STORE_DIR, "metadata.pkl")
 

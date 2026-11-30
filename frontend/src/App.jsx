@@ -72,6 +72,9 @@ function App() {
   const [mobileMenu, setMobileMenu] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [notifications, setNotifications] = useState([])
+  const [notificationsLoading, setNotificationsLoading] = useState(false)
+  const [notificationsError, setNotificationsError] = useState('')
   const [dashboardSearch, setDashboardSearch] = useState('')
 
   const [screen, setScreen] = useState('welcome')
@@ -365,6 +368,91 @@ function App() {
     return () => { active = false }
   }, [screen, activePage, selectedSpecialty])
 
+  // Load notifications for either workspace and refresh periodically while logged in.
+  useEffect(() => {
+    const isPatientWorkspace = screen === 'dashboard' && loggedInRole === 'patient'
+    const isDoctorWorkspace = screen === 'doctor-dashboard' && loggedInRole === 'doctor'
+    if (!isPatientWorkspace && !isDoctorWorkspace) {
+      setNotifications([])
+      setNotificationsError('')
+      return undefined
+    }
+
+    let active = true
+    const loadNotifications = async (showLoader = false) => {
+      if (showLoader && active) setNotificationsLoading(true)
+      try {
+        const response = await api.get('/notifications')
+        if (active) {
+          setNotifications(Array.isArray(response.data) ? response.data : [])
+          setNotificationsError('')
+        }
+      } catch (error) {
+        console.error('Notifications fetch failed:', error)
+        if (active) setNotificationsError('Unable to load notifications. Please try again.')
+      } finally {
+        if (active && showLoader) setNotificationsLoading(false)
+      }
+    }
+
+    loadNotifications(true)
+    const refreshId = window.setInterval(() => loadNotifications(false), 30000)
+    return () => {
+      active = false
+      window.clearInterval(refreshId)
+    }
+  }, [screen, loggedInRole])
+
+  const handleMarkNotificationRead = async (notificationId) => {
+    try {
+      await api.patch(`/notifications/${notificationId}/read`)
+      setNotifications((current) => current.map((item) =>
+        item.id === notificationId ? { ...item, is_read: true } : item
+      ))
+    } catch (error) {
+      console.error('Mark notification as read failed:', error)
+      setNotificationsError('Could not mark this notification as read.')
+    }
+  }
+
+  const unreadNotificationCount = notifications.filter((item) => !item.is_read).length
+
+  const renderNotificationsPanel = () => (
+    <div style={{ position: 'absolute', right: 0, top: 48, zIndex: 100, width: 'min(340px, calc(100vw - 32px))', maxHeight: 420, overflowY: 'auto', padding: 16, background: 'var(--medical-surface)', border: '1px solid var(--medical-border)', borderRadius: 14, boxShadow: '0 12px 35px var(--medical-shadow-color)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
+        <strong style={{ color: 'var(--medical-ink)' }}>Notifications</strong>
+        {unreadNotificationCount > 0 && <span style={{ color: 'var(--medical-primary)', fontSize: 12, fontWeight: 800 }}>{unreadNotificationCount} unread</span>}
+      </div>
+      {notificationsLoading ? (
+        <p style={{ color: 'var(--medical-muted)', fontSize: 13 }}>Loading notifications…</p>
+      ) : notificationsError ? (
+        <p role="alert" style={{ color: 'var(--medical-danger)', fontSize: 13 }}>{notificationsError}</p>
+      ) : notifications.length === 0 ? (
+        <p style={{ color: 'var(--medical-muted)', fontSize: 13, lineHeight: 1.5, marginBottom: 0 }}>You have no notifications right now.</p>
+      ) : (
+        <div style={{ display: 'grid', gap: 9 }}>
+          {notifications.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => !item.is_read && handleMarkNotificationRead(item.id)}
+              style={{ width: '100%', textAlign: 'left', padding: 11, borderRadius: 10, border: '1px solid var(--medical-border)', background: item.is_read ? 'var(--medical-surface)' : 'var(--medical-surface-soft)', color: 'var(--medical-ink)', cursor: item.is_read ? 'default' : 'pointer' }}
+              aria-label={`${item.title}. ${item.is_read ? 'Read' : 'Mark as read'}`}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                <strong style={{ fontSize: 13 }}>{item.title}</strong>
+                {!item.is_read && <span style={{ width: 7, height: 7, flex: '0 0 7px', borderRadius: '50%', background: 'var(--medical-primary)', marginTop: 5 }} />}
+              </div>
+              <p style={{ color: 'var(--medical-muted)', fontSize: 12, lineHeight: 1.45, margin: '5px 0 0' }}>{item.message}</p>
+              {item.created_at && <small style={{ display: 'block', color: 'var(--medical-muted)', fontSize: 10, marginTop: 7 }}>{new Date(item.created_at).toLocaleString('en-IN')}</small>}
+              {!item.is_read && <small style={{ display: 'block', color: 'var(--medical-primary)', fontSize: 10, fontWeight: 700, marginTop: 6 }}>Click to mark as read</small>}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+
   useEffect(() => {
     if (screen !== 'doctor-dashboard' || loggedInRole !== 'doctor') return
     let active = true
@@ -656,6 +744,8 @@ function App() {
     setMobileMenu(false)
     setSettingsOpen(false)
     setNotificationsOpen(false)
+    setNotifications([])
+    setNotificationsError('')
     setScreen('welcome')
   }
 
@@ -775,9 +865,18 @@ function App() {
         </aside>
 
         <main style={{ flex: 1, minWidth: 0 }}>
-          <header style={{ minHeight: 76, background: 'var(--medical-surface)', borderBottom: '1px solid var(--medical-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 28px', gap: 16 }}>
+          <header style={{ position: 'relative', minHeight: 76, background: 'var(--medical-surface)', borderBottom: '1px solid var(--medical-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 28px', gap: 16 }}>
             <div><p style={{ ...muted, margin: 0 }}>Doctor workspace</p><h2 style={{ margin: '4px 0 0', fontSize: 21 }}>{doctorPage}</h2></div>
-            <div style={{ textAlign: 'right' }}><strong>{doctorProfile?.name || userProfile?.full_name || 'Doctor'}</strong><p style={{ ...muted, margin: '3px 0 0' }}>{doctorProfile?.specialty || 'Medical professional'}</p></div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ position: 'relative' }}>
+                <button type="button" onClick={() => setNotificationsOpen((open) => !open)} aria-label="Notifications" aria-expanded={notificationsOpen} style={{ position: 'relative', width: 40, height: 40, display: 'grid', placeItems: 'center', border: '1px solid var(--medical-border)', borderRadius: 12, background: 'var(--medical-surface)', color: 'var(--medical-primary)', cursor: 'pointer' }}>
+                  <Bell size={19} />
+                  {unreadNotificationCount > 0 && <span style={{ position: 'absolute', top: -5, right: -5, minWidth: 17, height: 17, padding: '0 4px', display: 'grid', placeItems: 'center', borderRadius: 20, background: 'var(--medical-danger)', color: '#fff', fontSize: 10, fontWeight: 800 }}>{unreadNotificationCount > 99 ? '99+' : unreadNotificationCount}</span>}
+                </button>
+                {notificationsOpen && renderNotificationsPanel()}
+              </div>
+              <div style={{ textAlign: 'right' }}><strong>{doctorProfile?.name || userProfile?.full_name || 'Doctor'}</strong><p style={{ ...muted, margin: '3px 0 0' }}>{doctorProfile?.specialty || 'Medical professional'}</p></div>
+            </div>
           </header>
 
           <div style={{ padding: 28, maxWidth: 1300, margin: '0 auto' }}>
@@ -1103,18 +1202,18 @@ function App() {
               aria-label="Notifications"
               aria-expanded={notificationsOpen}
               onClick={() => setNotificationsOpen((open) => !open)}
+              style={{ position: 'relative' }}
             >
               <Bell size={19} />
-              <span />
+              {unreadNotificationCount > 0 && <span style={{ position: 'absolute', top: -5, right: -5, minWidth: 17, height: 17, padding: '0 4px', display: 'grid', placeItems: 'center', borderRadius: 20, background: 'var(--medical-danger)', color: '#fff', fontSize: 10, fontWeight: 800 }}>{unreadNotificationCount > 99 ? '99+' : unreadNotificationCount}</span>}
             </button>
 
             <div className="top-avatar">
   {userProfile?.full_name?.charAt(0)?.toUpperCase() || 'P'}</div>
           </div>
           {notificationsOpen && (
-            <div style={{ position: 'absolute', right: 24, top: 72, zIndex: 30, width: 280, padding: 16, background: 'var(--medical-surface)', border: '1px solid var(--medical-border)', borderRadius: 14, boxShadow: '0 12px 35px var(--medical-shadow-color)' }}>
-              <strong style={{ color: 'var(--medical-ink)' }}>Notifications</strong>
-              <p style={{ color: 'var(--medical-muted)', fontSize: 13, lineHeight: 1.5, marginBottom: 0 }}>You have no new notifications right now.</p>
+            <div style={{ position: 'absolute', right: 24, top: 72, zIndex: 30 }}>
+              {renderNotificationsPanel()}
             </div>
           )}
         </header>

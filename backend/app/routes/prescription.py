@@ -155,7 +155,7 @@ BACKEND_DIR = os.path.dirname(
 
 
 
-UPLOAD_DIR = os.path.join(BACKEND_DIR, "uploads")
+UPLOAD_DIR = os.getenv("UPLOAD_DIR", os.path.join(BACKEND_DIR, "uploads"))
 
 
 

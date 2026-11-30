@@ -1,2 +1,14 @@
-google-genai
-python-dotenv
+
+fastapi==0.139.2
+uvicorn==0.51.0
+SQLAlchemy==2.0.51
+google-genai==2.12.1
+python-dotenv==1.2.2
+faiss-cpu==1.15.0
+numpy==2.5.3
+python-jose[cryptography]==3.5.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+python-multipart==0.0.32
+email-validator==2.3.0
+pydantic==2.13.4

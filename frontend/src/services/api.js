@@ -1,8 +1,13 @@
 
 import axios from 'axios'
 
+const configuredApiUrl = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
+const apiBaseURL = /^https?:\/\//i.test(configuredApiUrl)
+  ? configuredApiUrl
+  : `https://${configuredApiUrl}`
+
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000',
+  baseURL: apiBaseURL,
 })
 
 api.interceptors.request.use((config) => {
