@@ -221,25 +221,28 @@ http://localhost:5173
 ## 🚀 Deploy to Render
 
 The repository includes a Render Blueprint in `render.yaml` for the frontend and
-FastAPI backend. It configures the frontend to call the deployed API, restricts
-API CORS to the deployed frontend, and stores the SQLite database, uploaded
-prescriptions, and FAISS vector index on a persistent backend disk.
+FastAPI backend. It configures the frontend to call the deployed API and
+restricts API CORS to the deployed frontend.
 
 1. Push the `MediSyncAI` project directory to a Git provider connected to Render.
 2. In Render, create a new Blueprint deployment and select this repository and
    the `render.yaml` file at its root.
 3. When prompted, provide `GEMINI_API_KEY` as a Render secret. Do not commit
    local `.env` files or API keys.
-4. Deploy both services and wait for the backend health check at `/health` to
-   pass. Then open the `medisync-frontend` URL.
+4. Provide a valid Gemini API key when prompted, deploy both services, and wait
+   for the backend health check at `/health` to pass. Then open the
+   `medisync-frontend` URL.
 
+The included Blueprint uses Render's free backend tier and temporary
+filesystem storage. Free services can sleep when idle, and the SQLite database,
+uploaded prescriptions, and FAISS index can be lost when the service restarts,
+spins down, or is redeployed. Use this setup only for testing with synthetic
+data; do not upload real patient records.
+
+For persistent data, change the backend to a paid service and attach a
+persistent disk, or move the database and uploaded files to managed storage.
 If you rename the frontend service or use a custom domain, update the backend's
 `CORS_ORIGINS` environment variable to that frontend origin.
-
-The backend uses a persistent disk, which requires a paid Render web service.
-Keep the backend at a single instance because its SQLite database and FAISS
-index are local files. Back up the disk regularly; deleting the disk deletes
-the database, uploaded prescriptions, and vector index.
 
 This deployment setup is intended for demonstration and development. Do not
 store real patient data unless the hosting plan and organization meet the
